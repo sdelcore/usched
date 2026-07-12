@@ -792,6 +792,8 @@ fn cmd_sync() -> Result<()> {
             Some("missing timer")
         } else if systemd::timer_is_legacy(unit_name) {
             Some("legacy ExecStart format")
+        } else if systemd::timer_has_relative_exec(unit_name) {
+            Some("relative ExecStart binary")
         } else {
             None
         };
